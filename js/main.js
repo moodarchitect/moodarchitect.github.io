@@ -43,9 +43,19 @@
       el.lang = lang;
     });
     $$("[data-address]").forEach(el => { el.textContent = tr(CONTACT, "address"); el.lang = lang; });
-    $$("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.setLang === lang));
-    const canonical = $('link[rel="canonical"]');
-    if (canonical) canonical.href = `https://moodarchitect.github.io/${lang === "th" ? "?lang=th" : ""}`;
+    $$("[data-set-lang]").forEach(b => {
+      if (b.dataset.setLang === lang) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+    // Canonical is set here (not in the HTML) so /?lang=th is indexed as its own Thai page
+    let canonical = $('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = `https://moodarchitect.github.io/${lang === "th" ? "?lang=th" : ""}`;
+    const ogUrl = $('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = canonical.href;
     if (save) {
       try { localStorage.setItem("lang", lang); } catch {}
       const url = new URL(location.href);
@@ -54,7 +64,7 @@
     }
     document.dispatchEvent(new CustomEvent("langchange"));
   }
-  $$("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
+  $$("[data-set-lang]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); setLang(b.dataset.setLang); }));
   {
     let saved = null;
     try { saved = localStorage.getItem("lang"); } catch {}
