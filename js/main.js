@@ -24,6 +24,7 @@
 
   // ---------- Contact info from projects.js ----------
   $$("[data-tel]").forEach(a => { a.href = `tel:${CONTACT.phone.tel}`; });
+  if (CONTACT.facebook) $$("[data-facebook]").forEach(a => { a.href = CONTACT.facebook; });
   $$("[data-tel-text]").forEach(el => { el.textContent = CONTACT.phone.display; });
   $("#year").textContent = new Date().getFullYear();
 

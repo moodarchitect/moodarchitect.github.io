@@ -4,6 +4,7 @@
 
 const CONTACT = {
   phone: { tel: "0989835090", display: "098-983-5090" },
+  facebook: "https://www.facebook.com/profile.php?id=61597247962722",
   // ขึ้นบรรทัดใหม่ด้วย \n
   address: "9/69 Moo 1, Soi Ban Klang 1/4 (Soi Liap Khlong Prapa)\nPathum–Rangsit Road, Ban Klang Subdistrict\nMueang Pathum Thani District\nPathum Thani 12000, Thailand",
   address_th: "9/69 หมู่ 1 ซอยบ้านกลาง 1/4 (ซอยเลียบคลองประปา)\nถนนปทุม–รังสิต ตำบลบ้านกลาง\nอำเภอเมืองปทุมธานี\nจังหวัดปทุมธานี 12000",
