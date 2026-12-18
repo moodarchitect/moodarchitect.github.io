@@ -6,8 +6,12 @@ const CONTACT = {
   phone: { tel: "0989835090", display: "098-983-5090" },
   // ขึ้นบรรทัดใหม่ด้วย \n
   address: "9/69 Moo 1, Soi Ban Klang 1/4 (Soi Liap Khlong Prapa)\nPathum–Rangsit Road, Ban Klang Subdistrict\nMueang Pathum Thani District\nPathum Thani 12000, Thailand",
+  address_th: "9/69 หมู่ 1 ซอยบ้านกลาง 1/4 (ซอยเลียบคลองประปา)\nถนนปทุม–รังสิต ตำบลบ้านกลาง\nอำเภอเมืองปทุมธานี\nจังหวัดปทุมธานี 12000",
 };
 // LINE: ใช้รูป QR Code ที่ images/line-qr.jpg (เปลี่ยนรูปนี้ถ้ามี QR ใหม่)
+
+// ภาษาไทย: field ที่ลงท้ายด้วย _th จะแสดงเมื่อผู้ชมกด TH (ถ้าไม่ใส่จะแสดงภาษาอังกฤษ)
+// ข้อความไทยของ About / Services อยู่ใน index.html ที่ attribute data-th="..."
 
 // ผลงาน: 1 project = ภาพปก 1 ภาพ + ภาพทั้งหมดของโครงการ (ไฟล์อยู่ใน images/)
 // slug ใช้เป็นลิงก์ของหน้าโครงการ เช่น #project/chumphon-house (ใช้ a-z, 0-9 และ - เท่านั้น)
@@ -20,6 +24,7 @@ const PROJECTS = [
     location: "Thailand",
     cover: "images/image23.jpg",
     description: "A family residence in two moods — light, natural-toned rooms on one side and deep navy and forest-green classics on the other.",
+    description_th: "บ้านพักอาศัยสำหรับครอบครัวในสองอารมณ์ — ห้องโทนสว่างจากวัสดุธรรมชาติด้านหนึ่ง และห้องสไตล์คลาสสิกโทนน้ำเงินเข้มและเขียวป่าอีกด้านหนึ่ง",
     images: [
       { src: "images/image23.jpg", caption: "Living room" },
       { src: "images/image18.jpg", caption: "Kitchen" },
@@ -52,6 +57,7 @@ const PROJECTS = [
     location: "Chumphon",
     cover: "images/image58.jpg",
     description: "A tropical modern home with double-height living spaces, warm natural materials and wide openings to the garden.",
+    description_th: "บ้านทรอปิคอลโมเดิร์นที่มีพื้นที่นั่งเล่นเพดานสูงโปร่ง วัสดุธรรมชาติโทนอบอุ่น และช่องเปิดกว้างเชื่อมต่อกับสวน",
     images: [
       { src: "images/image58.jpg", caption: "Living room" },
       { src: "images/image55.jpg", caption: "Stair hall" },
@@ -71,6 +77,7 @@ const PROJECTS = [
     location: "Bangkok",
     cover: "images/image108.jpg",
     description: "A classic residence with sculptural lighting, herringbone floors and a grand piano hall.",
+    description_th: "บ้านพักอาศัยสไตล์คลาสสิก กับโคมไฟดีไซน์ประติมากรรม พื้นไม้ลายก้างปลา และโถงแกรนด์เปียโน",
     images: [
       { src: "images/image108.jpg", caption: "Living room" },
       { src: "images/image102.jpg", caption: "Reception room" },
@@ -87,6 +94,7 @@ const PROJECTS = [
     location: "Thailand",
     cover: "images/image64.jpg",
     description: "Playful learning spaces with cloud ceilings, soft curves and child-scaled furniture.",
+    description_th: "พื้นที่การเรียนรู้แสนสนุก กับฝ้าเพดานรูปก้อนเมฆ เส้นโค้งนุ่มนวล และเฟอร์นิเจอร์ขนาดพอดีตัวเด็ก",
     images: [
       { src: "images/image64.jpg", caption: "Classroom" },
       { src: "images/image75.jpg", caption: "Indoor playground" },
@@ -111,6 +119,7 @@ const PROJECTS = [
     location: "Thailand",
     cover: "images/image92.jpg",
     description: "A library and learning center with stepped reading terraces, lounges and flexible classrooms.",
+    description_th: "ห้องสมุดและศูนย์การเรียนรู้ ที่มีขั้นบันไดสำหรับนั่งอ่าน มุมพักผ่อน และห้องเรียนที่ปรับเปลี่ยนการใช้งานได้",
     images: [
       { src: "images/image92.jpg", caption: "Library" },
       { src: "images/image97.jpg", caption: "Library hall" },
@@ -137,6 +146,7 @@ const PROJECTS = [
     location: "Thailand",
     cover: "images/image113.jpg",
     description: "Building exterior and landscape — timber screens, a moon gate and a stepping-stone garden path.",
+    description_th: "งานภายนอกอาคารและภูมิทัศน์ — ระแนงไม้ ซุ้มประตูวงกลม และทางเดินหินในสวน",
     images: [
       { src: "images/image112.jpg", caption: "Exterior" },
       { src: "images/image111.jpg", caption: "Entrance" },

@@ -25,8 +25,41 @@
   // ---------- Contact info from projects.js ----------
   $$("[data-tel]").forEach(a => { a.href = `tel:${CONTACT.phone.tel}`; });
   $$("[data-tel-text]").forEach(el => { el.textContent = CONTACT.phone.display; });
-  $$("[data-address]").forEach(el => { el.textContent = CONTACT.address; });
   $("#year").textContent = new Date().getFullYear();
+
+  // ---------- Language (EN / TH) ----------
+  // Menus and headings stay English; only content marked data-th (and *_th
+  // fields in projects.js) switches to Thai.
+  const i18nEls = $$("[data-th]");
+  i18nEls.forEach(el => { el.dataset.en = el.innerHTML; });
+  let lang = "en";
+  const tr = (obj, key) => (lang === "th" && obj[`${key}_th`]) || obj[key];
+  function setLang(next, save = true) {
+    lang = next === "th" ? "th" : "en";
+    document.documentElement.lang = lang;
+    document.body.dataset.lang = lang;
+    i18nEls.forEach(el => {
+      el.innerHTML = lang === "th" ? el.dataset.th : el.dataset.en;
+      el.lang = lang;
+    });
+    $$("[data-address]").forEach(el => { el.textContent = tr(CONTACT, "address"); el.lang = lang; });
+    $$("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.setLang === lang));
+    const canonical = $('link[rel="canonical"]');
+    if (canonical) canonical.href = `https://moodarchitect.github.io/${lang === "th" ? "?lang=th" : ""}`;
+    if (save) {
+      try { localStorage.setItem("lang", lang); } catch {}
+      const url = new URL(location.href);
+      if (lang === "th") url.searchParams.set("lang", "th"); else url.searchParams.delete("lang");
+      history.replaceState(history.state, "", url);
+    }
+    document.dispatchEvent(new CustomEvent("langchange"));
+  }
+  $$("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
+  {
+    let saved = null;
+    try { saved = localStorage.getItem("lang"); } catch {}
+    setLang(new URLSearchParams(location.search).get("lang") || saved || "en", false);
+  }
 
   // ---------- LINE: QR code pop-up ----------
   const qrModal = $("#qrModal");
@@ -54,6 +87,7 @@
       $("#svcModalNo").textContent = $(".svc-no", it).textContent;
       $("#svcModalTitle").innerHTML = $(".svc-title", it).innerHTML;
       $("#svcModalDesc").innerHTML = $(".svc-desc", it).innerHTML;
+      $("#svcModalDesc").lang = lang;
     };
     const setSvc = (open, i) => {
       if (open) { fill(i); svcReturnFocus = document.activeElement; }
@@ -73,6 +107,7 @@
       if (e.key === "ArrowLeft") fill(svcIndex - 1);
       if (e.key === "ArrowRight") fill(svcIndex + 1);
     });
+    document.addEventListener("langchange", () => { if (svcModal.classList.contains("open")) fill(svcIndex); });
   }
 
   // ---------- Hero slideshow (home page only) ----------
@@ -225,7 +260,8 @@
     openSlug = slug;
     $("#pvMeta").textContent = `${p.category} · ${p.location}`;
     $("#pvTitle").textContent = p.title;
-    $("#pvDesc").textContent = p.description;
+    $("#pvDesc").textContent = tr(p, "description");
+    $("#pvDesc").lang = p.description_th ? lang : "en";
     $("#pvCount").textContent = `${p.images.length} images`;
     lbItems = p.images.map(img => ({ src: img.src, title: img.caption, meta: p.title }));
     pvGallery.innerHTML = blocksHTML(p.images);
@@ -251,6 +287,10 @@
     if (m) openProject(m[1]); else closeProject();
   }
   addEventListener("hashchange", route);
+  document.addEventListener("langchange", () => {
+    const p = PROJECTS.find(x => x.slug === openSlug);
+    if (p) { $("#pvDesc").textContent = tr(p, "description"); $("#pvDesc").lang = p.description_th ? lang : "en"; }
+  });
   pvGallery.addEventListener("click", e => {
     const card = e.target.closest(".card");
     if (card) openLightbox(+card.dataset.index);
